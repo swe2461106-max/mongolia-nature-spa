@@ -3,32 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Монголын Байгалийн Дурсгалт Газрууд — SPA (2.6–2.9)</title>
+  <title>Монголын Байгалийн Газрууд & Аялал Төлөвлөгч — SPA (2.10–2.13)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
 </head>
 <body class="has-background-light">
-  <section class="hero is-dark is-bold">
+  <section class="hero is-primary is-bold">
     <div class="hero-body py-5">
-      <div class="container">
-        <h1 class="title is-3 has-text-info-light">Монголын Байгалийн Дурсгалт Газрууд — Дэвшилтэт SPA</h1>
-        <p class="subtitle is-6">Эрэмбэлэх, Статистик тооцоолол, Зургийн цомог ба Аялах жагсаалт (Бүлэг 2.6–2.9)</p>
+      <div class="container is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap">
+        <div>
+          <h1 class="title is-3">Монголын Байгалийн Дурсгалт Газрууд — Бүрэн SPA</h1>
+          <p class="subtitle is-6">Шинэ газар бүртгэх (CRUD), LocalStorage хадгалалт ба Аяллын маршрут төлөвлөгч (2.10–2.13)</p>
+        </div>
+        <button id="open-add-btn" class="button is-warning is-medium has-text-weight-bold">
+          + Шинэ газар нэмэх
+        </button>
       </div>
     </div>
   </section>
 
   <main id="app" class="container my-5"></main>
 
+  <!-- Дэлгэрэнгүй мэдээлэл харах Modal -->
   <div id="detail-modal" class="modal">
     <div class="modal-background"></div>
     <div class="modal-card">
-      <header class="modal-card-head has-background-dark">
+      <header class="modal-card-head has-background-primary">
         <p id="modal-title" class="modal-card-title has-text-white"></p>
         <button id="modal-close" class="delete" aria-label="close"></button>
       </header>
       <section id="modal-body" class="modal-card-body"></section>
       <footer class="modal-card-foot">
-        <button id="modal-ok" class="button is-info">Хаах</button>
+        <button id="modal-ok" class="button is-primary">Хаах</button>
       </footer>
+    </div>
+  </div>
+
+  <!-- Шинэ газар нэмэх Modal -->
+  <div id="add-modal" class="modal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head has-background-dark">
+        <p class="modal-card-title has-text-white">Шинэ байгалийн дурсгалт газар бүртгэх</p>
+        <button id="add-modal-close" class="delete" aria-label="close"></button>
+      </header>
+      <section class="modal-card-body">
+        <form id="add-place-form">
+          <div class="field">
+            <label class="label">Газрын нэр *</label>
+            <input id="new-name" class="input" type="text" required placeholder="Жишээ: Отгонтэнгэр уулын дархан цаазат газар">
+          </div>
+          <div class="columns">
+            <div class="column">
+              <label class="label">Аймаг *</label>
+              <input id="new-province" class="input" type="text" required placeholder="Завхан аймаг">
+            </div>
+            <div class="column">
+              <label class="label">Ангилал</label>
+              <div class="select is-fullwidth">
+                <select id="new-category">
+                  <option value="Нуур, усан сан">Нуур, усан сан</option>
+                  <option value="Уул, хад асга">Уул, хад асга</option>
+                  <option value="Говь, цөл">Говь, цөл</option>
+                  <option value="Мөнх цаст уул">Мөнх цаст уул</option>
+                  <option value="Галт уул, нуур">Галт уул, нуур</option>
+                  <option value="Тал хээр, ан амьтан">Тал хээр, ан амьтан</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="columns">
+            <div class="column">
+              <label class="label">УБ-аас зай (км) *</label>
+              <input id="new-distance" class="input" type="number" required min="1" value="1050">
+            </div>
+            <div class="column">
+              <label class="label">Өндөр (м) *</label>
+              <input id="new-elevation" class="input" type="number" required min="100" value="4008">
+            </div>
+            <div class="column">
+              <label class="label">Аялах хоног *</label>
+              <input id="new-days" class="input" type="number" required min="1" max="15" value="3">
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Товч тайлбар *</label>
+            <textarea id="new-desc" class="textarea" rows="2" required placeholder="Байгалийн онцлог, дурсгалт зүйлсийн талаар..."></textarea>
+          </div>
+          <button type="submit" class="button is-primary is-fullwidth has-text-weight-bold">Хадгалах (LocalStorage)</button>
+        </form>
+      </section>
     </div>
   </div>
 
